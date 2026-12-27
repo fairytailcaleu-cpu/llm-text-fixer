@@ -1,0 +1,42 @@
+"""Testes unitários do pacote llm-text-fixer."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from llm_text_fixer import TextFixer, fix_en, fix_ptbr, fix_with_report  # noqa: E402
+
+
+class TestLLMTextFixer(unittest.TestCase):
+    def test_ptbr_generic_fixes_and_quote_protection(self) -> None:
+        raw = 'Atravez olha para a porta ,.A porta abre -se aonde está a chave a beira do abismo e as vezes olhou a esquerda e diz:" Olá ! ".'
+        fixed = fix_ptbr(raw, protected_names={"Atravez"})
+        self.assertEqual(
+            fixed,
+            'Atravez olha para a porta. A porta abre-se onde está a chave à beira do abismo e às vezes olhou à esquerda e diz: "Olá!".',
+        )
+
+    def test_ptbr_domain_extension(self) -> None:
+        fixer = TextFixer(ptbr_plural_nouns=("goblin", "baú"), enable_optional_nlp=False)
+        self.assertEqual(fixer.fix_ptbr("Dois goblin abriram três baú."), "Dois goblins abriram três baús.")
+
+    def test_en_generic_fixes_and_domain_extension(self) -> None:
+        fixed = fix_en("I has two doors in teh enviroment wich I beleive are locked.")
+        self.assertEqual(fixed, "I have two doors in the environment which I believe are locked.")
+
+        fixer = TextFixer(en_plural_nouns=("goblins",), enable_optional_nlp=False)
+        self.assertEqual(fixer.fix_en("It don't matter if they doesn't see much goblins."), "It doesn't matter if they don't see many goblins.")
+
+    def test_fix_with_report(self) -> None:
+        rep = fix_with_report("Você encontra um outra saída..", language="pt-BR")
+        self.assertTrue(rep["changed"])
+        self.assertEqual(rep["text"], "Você encontra uma outra saída.")
+
+
+if __name__ == "__main__":
+    unittest.main()

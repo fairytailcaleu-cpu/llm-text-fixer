@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-text-fixer"
+version = "0.1.0"
+description = "Fast, deterministic, zero-dependency post-processing grammar and orthography fixer for LLM/SLM outputs in PT-BR and EN."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "fairytailcaleu-cpu"}
+]
+keywords = ["llm", "slm", "grammar", "pt-br", "post-processing", "nlp", "deterministic"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+languagetool = ["language-tool-python>=2.7"]
+gector = ["huggingface-hub>=0.20", "onnxruntime>=1.16"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
