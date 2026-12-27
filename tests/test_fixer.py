@@ -37,6 +37,22 @@ class TestLLMTextFixer(unittest.TestCase):
         self.assertTrue(rep["changed"])
         self.assertEqual(rep["text"], "Você encontra uma outra saída.")
 
+    def test_ptbr_crase_prohibition_verbs_and_punctuation(self) -> None:
+        fixer = TextFixer(enable_optional_nlp=False)
+        raw = "Ele começou à correr porisso nao viu ( o muro ) e bloquea o caminho.....ele perguntou por que ?"
+        self.assertEqual(
+            fixer.fix_ptbr(raw),
+            "Ele começou a correr por isso não viu (o muro) e bloqueia o caminho... ele perguntou por quê?",
+        )
+
+    def test_en_contractions_pronoun_i_and_typos(self) -> None:
+        fixer = TextFixer(enable_optional_nlp=False)
+        raw = "i think we shouldnt stop now because we didnt see that wierd freind accross the hall."
+        self.assertEqual(
+            fixer.fix_en(raw),
+            "I think we shouldn't stop now because we didn't see that weird friend across the hall.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

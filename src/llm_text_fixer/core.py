@@ -19,17 +19,32 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\bsaborea\b", re.IGNORECASE), "saboreia"),
     (re.compile(r"\btatea\b", re.IGNORECASE), "tateia"),
     (re.compile(r"\bnortea\b", re.IGNORECASE), "norteia"),
+    (re.compile(r"\bbloquea\b", re.IGNORECASE), "bloqueia"),
+    (re.compile(r"\bnomea\b", re.IGNORECASE), "nomeia"),
+    (re.compile(r"\bfrea\b", re.IGNORECASE), "freia"),
+    (re.compile(r"\bansea\b", re.IGNORECASE), "anseia"),
+    (re.compile(r"\bincendea\b", re.IGNORECASE), "incendeia"),
+    (re.compile(r"\barrodea\b", re.IGNORECASE), "arrodeia"),
+    (re.compile(r"\bbombea\b", re.IGNORECASE), "bombeia"),
+    (re.compile(r"\bgolpea\b", re.IGNORECASE), "golpeia"),
+    (re.compile(r"\brastrea\b", re.IGNORECASE), "rastreia"),
+    (re.compile(r"\bcambalea\b", re.IGNORECASE), "cambaleia"),
     (re.compile(r"\bresbaldou\b", re.IGNORECASE), "escorreu"),
     (re.compile(r"\bcheguou\b", re.IGNORECASE), "chegou"),
     (re.compile(r"\bporisso\b", re.IGNORECASE), "por isso"),
     (re.compile(r"\bderrepente\b", re.IGNORECASE), "de repente"),
     (re.compile(r"\bconcerteza\b", re.IGNORECASE), "com certeza"),
+    (re.compile(r"\bapartir\b", re.IGNORECASE), "a partir"),
+    (re.compile(r"\boque\b", re.IGNORECASE), "o que"),
     (re.compile(r"\bem\s+baixo\b", re.IGNORECASE), "embaixo"),
     (re.compile(r"\bafim\s+de\b", re.IGNORECASE), "a fim de"),
     (re.compile(r"\batravez\b", re.IGNORECASE), "através"),
+    (re.compile(r"\batrazado\b", re.IGNORECASE), "atrasado"),
     (re.compile(r"\bexcessão\b", re.IGNORECASE), "exceção"),
     (re.compile(r"\banalizar\b", re.IGNORECASE), "analisar"),
     (re.compile(r"\bparalizar\b", re.IGNORECASE), "paralisar"),
+    (re.compile(r"\bpesquiza\b", re.IGNORECASE), "pesquisa"),
+    (re.compile(r"\bquizer\b", re.IGNORECASE), "quiser"),
     (re.compile(r"\bvoce\b", re.IGNORECASE), "você"),
     (re.compile(r"\btambem\b", re.IGNORECASE), "também"),
     (re.compile(r"\bentao\b", re.IGNORECASE), "então"),
@@ -38,6 +53,9 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\batras\b", re.IGNORECASE), "atrás"),
     (re.compile(r"\bninguem\b", re.IGNORECASE), "ninguém"),
     (re.compile(r"\balguem\b", re.IGNORECASE), "alguém"),
+    (re.compile(r"\bnao\b", re.IGNORECASE), "não"),
+    (re.compile(r"\bsao\b", re.IGNORECASE), "são"),
+    (re.compile(r"\btalves\b", re.IGNORECASE), "talvez"),
     (re.compile(r"\bcoracao\b", re.IGNORECASE), "coração"),
     (re.compile(r"\bescuridao\b", re.IGNORECASE), "escuridão"),
     (re.compile(r"\bdirecao\b", re.IGNORECASE), "direção"),
@@ -45,12 +63,28 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\badvinhar\b", re.IGNORECASE), "adivinhar"),
     (re.compile(r"\bpertubar\b", re.IGNORECASE), "perturbar"),
     (re.compile(r"\bfrustado\b", re.IGNORECASE), "frustrado"),
+    (re.compile(r"\banci[oô]s([oa]s?)\b", re.IGNORECASE), r"ansios\1"),
+    (re.compile(r"\bprevil[eé]gio\b", re.IGNORECASE), "privilégio"),
+    (re.compile(r"\bbeneficiente\b", re.IGNORECASE), "beneficente"),
+    (re.compile(r"\badevogado\b", re.IGNORECASE), "advogado"),
+    (re.compile(r"\bmendingo\b", re.IGNORECASE), "mendigo"),
+    (re.compile(r"\baster[ií]stico\b", re.IGNORECASE), "asterisco"),
+    (re.compile(r"\bmetereologia\b", re.IGNORECASE), "meteorologia"),
+    (re.compile(r"\breinvindicar\b", re.IGNORECASE), "reivindicar"),
+    (re.compile(r"\bsuperti[cç][aã]o\b", re.IGNORECASE), "superstição"),
+    (re.compile(r"\bprazeroz([oa]s?)\b", re.IGNORECASE), r"prazeros\1"),
+    (re.compile(r"\bgeito\b", re.IGNORECASE), "jeito"),
+    (re.compile(r"\bch[ií]cara\b", re.IGNORECASE), "xícara"),
+    (re.compile(r"\benchergar\b", re.IGNORECASE), "enxergar"),
+    (re.compile(r"\bmecher\b", re.IGNORECASE), "mexer"),
+    (re.compile(r"\bpuchar\b", re.IGNORECASE), "puxar"),
     (re.compile(r"\bfazem-se\s+sentir\b", re.IGNORECASE), "faz-se sentir"),
     (
         re.compile(
             r"\b(?:para|pra)\s+mim\s+(ver|fazer|pegar|abrir|olhar|entrar|sair|fugir|atacar|usar|"
             r"entender|falar|responder|dizer|seguir|tentar|encontrar|examinar|investigar|"
-            r"atravessar|correr|escapar|lutar)\b",
+            r"atravessar|correr|escapar|lutar|ler|escrever|saber|pensar|decidir|escolher|"
+            r"descobrir|lembrar|ajudar|proteger|salvar|sobreviver|descansar|dormir|comer|beber)\b",
             re.IGNORECASE,
         ),
         r"para eu \1",
@@ -65,11 +99,24 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\btodo\s+a\b", re.IGNORECASE), "toda a"),
     (re.compile(r"\btoda\s+o\b", re.IGNORECASE), "todo o"),
     (
-        re.compile(r"\baonde\s+(está|estava|estão|fica|ficam|permanece|há|havia|existe|existem)\b", re.IGNORECASE),
+        re.compile(r"\baonde\s+(está|estava|estão|fica|ficam|permanece|mora|moram|vive|vivem|nasceu|trabalha|há|havia|existe|existem)\b", re.IGNORECASE),
         r"onde \1",
     ),
+    # Crase proibida antes de infinitivo ou pronome pessoal/indefinido
     (
-        re.compile(r"\ba\s+(medida\s+que|beira\s+d[eao]|frente\s+d[eao]|espera\s+d[eao]|procura\s+d[eao]|vista\s+d[eao])\b", re.IGNORECASE),
+        re.compile(
+            r"\bà\s+(fazer|ver|ir|ser|ter|dar|pegar|abrir|entrar|sair|olhar|correr|falar|dizer|partir|começar|tentar|"
+            r"um|uma|ele|ela|eles|elas|você|vocês|mim|ti|nós|quem|todos|todas|algum|alguma|nenhum|nenhuma|cada)\b",
+            re.IGNORECASE,
+        ),
+        r"a \1",
+    ),
+    (
+        re.compile(
+            r"\ba\s+(medida\s+que|beira\s+d[eao]|frente\s+d[eao]|espera\s+d[eao]|procura\s+d[eao]|vista\s+d[eao]|"
+            r"força\s+d[eao]|base\s+d[eao]|custa\s+d[eao]|mercê\s+d[eao]|maneira\s+d[eao]|moda\s+d[eao])\b",
+            re.IGNORECASE,
+        ),
         r"à \1",
     ),
     (re.compile(r"\bas\s+(vezes|pressas|escuras|ocultas)\b", re.IGNORECASE), r"às \1"),
@@ -79,9 +126,10 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
         r"\1 à \2",
     ),
     (
-        re.compile(r"\b(olhou|apontou|chegou|voltou|dirigiu-se)\s+a\s+(aquel[ea]s?|aquilo)\b", re.IGNORECASE),
+        re.compile(r"\b(olhou|apontou|chegou|voltou|dirigiu-se|graças|devido|referente|quanto)\s+a\s+(aquel[ea]s?|aquilo)\b", re.IGNORECASE),
         lambda m: f"{m.group(1)} à{m.group(2)[1:]}",
     ),
+    (re.compile(r"\bpor\s+qu[eê]\s*([.?!])", re.IGNORECASE), r"por quê\1"),
     (
         re.compile(
             r"\b(dois|três|quatro|cinco|vários|muitos|poucos)\s+"
@@ -113,6 +161,8 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\bmas\s+porém\b", re.IGNORECASE), "mas"),
     (re.compile(r"\bmais\s+grande\b", re.IGNORECASE), "maior"),
     (re.compile(r"\bmais\s+pequeno\b", re.IGNORECASE), "menor"),
+    (re.compile(r"\bmais\s+bom\b", re.IGNORECASE), "melhor"),
+    (re.compile(r"\bmais\s+mau\b", re.IGNORECASE), "pior"),
     (re.compile(r"\bhouveram\s+(muitos|muitas|vários|várias|alguns|algumas|problemas|mortes|feridos)\b", re.IGNORECASE), r"houve \1"),
     (re.compile(r"\ba\s+gente\s+vamos\b", re.IGNORECASE), "a gente vai"),
     (re.compile(r"\ba\s+gente\s+somos\b", re.IGNORECASE), "a gente é"),
@@ -234,6 +284,47 @@ _SAFE_EN_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\batleast\b", re.IGNORECASE), "at least"),
     (re.compile(r"\binfact\b", re.IGNORECASE), "in fact"),
     (re.compile(r"\bnoone\b", re.IGNORECASE), "no one"),
+    (re.compile(r"\bwierd\b", re.IGNORECASE), "weird"),
+    (re.compile(r"\bfreind\b", re.IGNORECASE), "friend"),
+    (re.compile(r"\baccross\b", re.IGNORECASE), "across"),
+    (re.compile(r"\btommor?ow\b", re.IGNORECASE), "tomorrow"),
+    (re.compile(r"\bcomming\b", re.IGNORECASE), "coming"),
+    (re.compile(r"\bruning\b", re.IGNORECASE), "running"),
+    (re.compile(r"\bstoped\b", re.IGNORECASE), "stopped"),
+    (re.compile(r"\boccuring\b", re.IGNORECASE), "occurring"),
+    (re.compile(r"\brefered\b", re.IGNORECASE), "referred"),
+    (re.compile(r"\bprefered\b", re.IGNORECASE), "preferred"),
+    (re.compile(r"\bdissapear\b", re.IGNORECASE), "disappear"),
+    (re.compile(r"\bdissapoint\b", re.IGNORECASE), "disappoint"),
+    (re.compile(r"\bembarass\b", re.IGNORECASE), "embarrass"),
+    (re.compile(r"\bgrammer\b", re.IGNORECASE), "grammar"),
+    (re.compile(r"\btruely\b", re.IGNORECASE), "truly"),
+    (re.compile(r"\barguement\b", re.IGNORECASE), "argument"),
+    (re.compile(r"\bincredable\b", re.IGNORECASE), "incredible"),
+    (re.compile(r"\bnever\s+the\s+less\b", re.IGNORECASE), "nevertheless"),
+    (re.compile(r"\bourself\b", re.IGNORECASE), "ourselves"),
+    (re.compile(r"\btheirself\b", re.IGNORECASE), "themselves"),
+    (re.compile(r"\bdidnt\b", re.IGNORECASE), "didn't"),
+    (re.compile(r"\bdoesnt\b", re.IGNORECASE), "doesn't"),
+    (re.compile(r"\bdont\b", re.IGNORECASE), "don't"),
+    (re.compile(r"\bcant\b", re.IGNORECASE), "can't"),
+    (re.compile(r"\bwont\b", re.IGNORECASE), "won't"),
+    (re.compile(r"\bisnt\b", re.IGNORECASE), "isn't"),
+    (re.compile(r"\barent\b", re.IGNORECASE), "aren't"),
+    (re.compile(r"\bwasnt\b", re.IGNORECASE), "wasn't"),
+    (re.compile(r"\bwerent\b", re.IGNORECASE), "weren't"),
+    (re.compile(r"\bwouldnt\b", re.IGNORECASE), "wouldn't"),
+    (re.compile(r"\bcouldnt\b", re.IGNORECASE), "couldn't"),
+    (re.compile(r"\bshouldnt\b", re.IGNORECASE), "shouldn't"),
+    (re.compile(r"\bhavent\b", re.IGNORECASE), "haven't"),
+    (re.compile(r"\bhasnt\b", re.IGNORECASE), "hasn't"),
+    (re.compile(r"\bhadnt\b", re.IGNORECASE), "hadn't"),
+    (
+        re.compile(
+            r"\bi\s+(am|was|have|had|will|would|can|could|do|did|don't|didn't|think|know|see|hear|feel|need|want|must|should)\b"
+        ),
+        r"I \1",
+    ),
     (re.compile(r"\b(everyone|everybody|someone|somebody|anyone|anybody|nobody|no one)\s+don't\b", re.IGNORECASE), r"\1 doesn't"),
     (
         re.compile(
@@ -265,13 +356,21 @@ _DOT_COMMA_COLLISION_RE = re.compile(r"(?:,\s*\.|\.\s*,)")
 _SPACE_BEFORE_DOT_RE = re.compile(r"\s+\.(?!\.)")
 _MISSING_SPACE_AFTER_SENTENCE_RE = re.compile(r"(?<!\.)([.!?])([A-ZÀ-Ú])")
 _ENCLISIS_SPACE_RE = re.compile(
-    r"\b([a-záàâãéêíóôõúç]+)\s+-(se|me|te|lhe|lhes|nos|o|a|os|as)\b",
+    r"\b([a-záàâãéêíóôõúç]+)\s+-(se|me|te|lhe|lhes|nos|vos|lho|lha|lhos|lhas|o|a|os|as)\b",
     re.IGNORECASE,
 )
 _DUP_EXCL_Q_RE = re.compile(r"([!?])\1+")
+_LONG_ELLIPSIS_RE = re.compile(r"\.{4,}")
+_ELLIPSIS_SPACE_RE = re.compile(r"\.\.\.([A-ZÀ-Úa-záàâãéêíóôõúç])")
+_SPACE_BEFORE_CLOSE_PAREN_RE = re.compile(r"\s+([)\]])")
+_SPACE_AFTER_OPEN_PAREN_RE = re.compile(r"([(\[])\s+")
 _COLON_BEFORE_QUOTE_RE = re.compile(r'(:)(["“])')
 _QUOTE_INNER_SPACES_RE = re.compile(r'"\s+([^"]+?)\s+"')
 _SENTENCE_CAP_RE = re.compile(r"(?<!\.\.)([.!?]\s+)([a-záàâãéêíóôõúç])")
+_MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
+_TRAILING_NL_SPACE_RE = re.compile(r"[ \t]+\n")
+_LEADING_NL_SPACE_RE = re.compile(r"\n[ \t]+")
+_MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 _DUP_FUNC_WORD_RE = re.compile(
     r"\b(o|a|os|as|um|uma|uns|umas|de|da|do|das|dos|em|na|no|nas|nos|que|e|se|com|por|para|ao|à)\s+\1\b",
     re.IGNORECASE,
@@ -332,19 +431,27 @@ def _apply_rules(text: str, rules: Sequence[Rule]) -> str:
 def _cleanup_punctuation(text: str, *, fix_enclisis: bool) -> str:
     out = _DUP_COMMA_RE.sub(", ", text)
     out = _DOT_COMMA_COLLISION_RE.sub(".", out)
+    out = _LONG_ELLIPSIS_RE.sub("...", out)
     out = _DOUBLE_DOT_RE.sub(".", out)
     out = _DUP_EXCL_Q_RE.sub(r"\1", out)
     out = _SPACE_BEFORE_PUNCT_RE.sub(r"\1", out)
     out = _SPACE_BEFORE_EXCL_Q_RE.sub(r"\1", out)
     out = _SPACE_BEFORE_DOT_RE.sub(".", out)
+    out = _SPACE_BEFORE_CLOSE_PAREN_RE.sub(r"\1", out)
+    out = _SPACE_AFTER_OPEN_PAREN_RE.sub(r"\1", out)
     out = _MISSING_SPACE_AFTER_COMMA_RE.sub(r"\1 \2", out)
     out = _MISSING_SPACE_AFTER_SENTENCE_RE.sub(r"\1 \2", out)
+    out = _ELLIPSIS_SPACE_RE.sub(r"... \1", out)
     if fix_enclisis:
         out = _ENCLISIS_SPACE_RE.sub(r"\1-\2", out)
     out = _COLON_BEFORE_QUOTE_RE.sub(r"\1 \2", out)
     out = _QUOTE_INNER_SPACES_RE.sub(r'"\1"', out)
     out = _SENTENCE_CAP_RE.sub(lambda m: m.group(1) + m.group(2).upper(), out)
-    return re.sub(r"[ \t]{2,}", " ", out)
+    out = _MULTI_SPACE_RE.sub(" ", out)
+    out = _TRAILING_NL_SPACE_RE.sub("\n", out)
+    out = _LEADING_NL_SPACE_RE.sub("\n", out)
+    out = _MULTI_NEWLINE_RE.sub("\n\n", out)
+    return out.strip()
 
 
 class TextFixer:
