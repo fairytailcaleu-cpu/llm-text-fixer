@@ -54,6 +54,7 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\bbicabornato\b", re.IGNORECASE), "bicarbonato"),
     (re.compile(r"\binterronper\b", re.IGNORECASE), "interromper"),
     (re.compile(r"\bincluzive\b", re.IGNORECASE), "inclusive"),
+    (re.compile(r"\bperca\s+de\s+tempo\b", re.IGNORECASE), "perda de tempo"),
     (re.compile(r"\bem\s+baixo\b", re.IGNORECASE), "embaixo"),
     (re.compile(r"\bafim\s+de\b", re.IGNORECASE), "a fim de"),
     (re.compile(r"\batravez\b", re.IGNORECASE), "através"),
@@ -221,6 +222,21 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\btratam-se\s+de\b", re.IGNORECASE), "trata-se de"),
     (re.compile(r"\bse\s+tratam\s+de\b", re.IGNORECASE), "se trata de"),
     (re.compile(r"\bfazem\s+muito\s+tempo\b", re.IGNORECASE), "faz muito tempo"),
+    (
+        re.compile(r"\bmeia\s+(cansada|triste|nervosa|aberta|fechada|confusa|assustada|perdida|tonta|escura|vazia|cheia)\b", re.IGNORECASE),
+        r"meio \1",
+    ),
+    (
+        re.compile(r"\b(há|faz)\s+(\d+|muito\s+tempo|pouco\s+tempo|dois|duas|três|quatro|cinco|vários|várias|alguns|algumas)\s+(dias|anos|meses|semanas|horas|minutos)?\s*atrás\b", re.IGNORECASE),
+        lambda m: _match_case(
+            m.group(0),
+            f"{m.group(1).lower()} {m.group(2)}" + (f" {m.group(3)}" if m.group(3) else ""),
+        ),
+    ),
+    (re.compile(r"\bsubir\s+para\s+cima\b", re.IGNORECASE), "subir"),
+    (re.compile(r"\bdescer\s+para\s+baixo\b", re.IGNORECASE), "descer"),
+    (re.compile(r"\bentrar\s+para\s+dentro\b", re.IGNORECASE), "entrar"),
+    (re.compile(r"\bsair\s+para\s+fora\b", re.IGNORECASE), "sair"),
     (re.compile(r"\bcujo\s+o\b", re.IGNORECASE), "cujo"),
     (re.compile(r"\bcuja\s+a\b", re.IGNORECASE), "cuja"),
     (re.compile(r"\bcujos\s+os\b", re.IGNORECASE), "cujos"),
@@ -271,6 +287,11 @@ _SAFE_EN_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\binspite\s+of\b", re.IGNORECASE), "in spite of"),
     (re.compile(r"\beverytime\b", re.IGNORECASE), "every time"),
     (re.compile(r"\bthankyou\b", re.IGNORECASE), "thank you"),
+    (re.compile(r"\b(for|in|after)\s+awhile\b", re.IGNORECASE), r"\1 a while"),
+    (re.compile(r"\ball\s+of\s+the\s+sudden\b", re.IGNORECASE), "all of a sudden"),
+    (re.compile(r"\bper\s+say\b", re.IGNORECASE), "per se"),
+    (re.compile(r"\bect\.", re.IGNORECASE), "etc."),
+    (re.compile(r"\bsupposably\b", re.IGNORECASE), "supposedly"),
     (re.compile(r"\b(you)\s+(sees|walks|hears|feels|opens|grabs)\b", re.IGNORECASE), lambda m: m.group(1) + " " + m.group(2)[:-1]),
     (re.compile(r"\b(he|she|it)\s+(say|look|walk|open|hold)\b", re.IGNORECASE), lambda m: m.group(1) + " " + m.group(2) + "s"),
     (re.compile(r"\b(could|would|should|must|might|couldn't|wouldn't|shouldn't)\s+of\b", re.IGNORECASE), r"\1 have"),
@@ -416,6 +437,8 @@ _MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
 _TRAILING_NL_SPACE_RE = re.compile(r"[ \t]+\n")
 _LEADING_NL_SPACE_RE = re.compile(r"\n[ \t]+")
 _MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
+_TECH_SPAN_RE = re.compile(r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s<>()\"']+|www\.[^\s<>()\"']+)")
+_EM_DASH_DIALOG_RE = re.compile(r"(^|\n)—\s*")
 _DUP_FUNC_WORD_RE = re.compile(
     r"\b(o|a|os|as|um|uma|uns|umas|de|da|do|das|dos|em|na|no|nas|nos|que|e|se|com|por|para|ao|à)\s+\1\b",
     re.IGNORECASE,
@@ -451,6 +474,21 @@ def mask_protected_names(text: str, names: Iterable[str]) -> Tuple[str, Dict[str
             placeholders[token] = pname
             out = out.replace(pname, token)
     return out, placeholders
+
+
+def mask_technical_spans(text: str) -> Tuple[str, Dict[str, str]]:
+    """Protege blocos de código, inline code e URLs contra regras gramaticais."""
+    placeholders: Dict[str, str] = {}
+    counter = 0
+
+    def _repl(match: re.Match[str]) -> str:
+        nonlocal counter
+        token = f"__TECH_{counter}__"
+        counter += 1
+        placeholders[token] = match.group(0)
+        return token
+
+    return _TECH_SPAN_RE.sub(_repl, text), placeholders
 
 
 def unmask_protected_names(text: str, placeholders: Dict[str, str]) -> str:
@@ -489,6 +527,7 @@ def _cleanup_punctuation(text: str, *, fix_enclisis: bool) -> str:
     out = _ELLIPSIS_SPACE_RE.sub(r"... \1", out)
     if fix_enclisis:
         out = _ENCLISIS_SPACE_RE.sub(r"\1-\2", out)
+    out = _EM_DASH_DIALOG_RE.sub(r"\1— ", out)
     out = _COLON_BEFORE_QUOTE_RE.sub(r"\1 \2", out)
     out = _QUOTE_INNER_SPACES_RE.sub(r'"\1"', out)
     out = _SENTENCE_CAP_RE.sub(lambda m: m.group(1) + m.group(2).upper(), out)
@@ -511,11 +550,13 @@ class TextFixer:
         ptbr_plural_nouns: Sequence[str] = (),
         en_plural_nouns: Sequence[str] = (),
         enable_optional_nlp: bool = True,
+        protect_code_and_urls: bool = True,
         gector_local_dir_resolver: Optional[Callable[[str], Path]] = None,
     ) -> None:
         self.extra_ptbr_word_fixes = tuple(extra_ptbr_word_fixes)
         self.extra_en_word_fixes = tuple(extra_en_word_fixes)
         self.enable_optional_nlp = enable_optional_nlp
+        self.protect_code_and_urls = protect_code_and_urls
         self.gector_local_dir_resolver = gector_local_dir_resolver
 
         ptbr_outside = list(extra_ptbr_outside_quotes_fixes)
@@ -555,7 +596,11 @@ class TextFixer:
         if not text:
             return text
         names = set(protected_names or set())
-        out, placeholders = mask_protected_names(text, names)
+        tech_placeholders: Dict[str, str] = {}
+        out = text
+        if self.protect_code_and_urls:
+            out, tech_placeholders = mask_technical_spans(out)
+        out, placeholders = mask_protected_names(out, names)
         out = _apply_rules(out, _SAFE_PTBR_WORD_FIXES + self.extra_ptbr_word_fixes)
 
         outside_rules = _SAFE_PTBR_OUTSIDE_QUOTES_FIXES + self.extra_ptbr_outside_quotes_fixes
@@ -568,6 +613,8 @@ class TextFixer:
         out = _DUP_FUNC_WORD_RE.sub(lambda m: m.group(1), out)
         out = _cleanup_punctuation(out, fix_enclisis=True)
         out = unmask_protected_names(out, placeholders)
+        if tech_placeholders:
+            out = unmask_protected_names(out, tech_placeholders)
 
         if self.enable_optional_nlp:
             repo_id = "proofbird/gector-bert-pt-br"
@@ -593,11 +640,17 @@ class TextFixer:
         if not text:
             return text
         names = set(protected_names or set())
-        out, placeholders = mask_protected_names(text, names)
+        tech_placeholders: Dict[str, str] = {}
+        out = text
+        if self.protect_code_and_urls:
+            out, tech_placeholders = mask_technical_spans(out)
+        out, placeholders = mask_protected_names(out, names)
         out = _apply_rules(out, _SAFE_EN_WORD_FIXES + self.extra_en_word_fixes)
         out = apply_outside_quotes(out, lambda seg: _DUP_BIGRAM_RE.sub(lambda m: m.group(1), seg))
         out = _cleanup_punctuation(out, fix_enclisis=False)
         out = unmask_protected_names(out, placeholders)
+        if tech_placeholders:
+            out = unmask_protected_names(out, tech_placeholders)
 
         if self.enable_optional_nlp:
             repo_id = "proofbird/gector-bert-en"

@@ -69,6 +69,24 @@ class TestLLMTextFixer(unittest.TestCase):
             "There is a unique key in spite of everything, every time we check.",
         )
 
+    def test_protects_code_and_urls_while_fixing_pleonasms_and_meio(self) -> None:
+        fixer = TextFixer(enable_optional_nlp=False)
+        raw = (
+            "—Olá! A porta estava meia aberta há dois anos atrás. "
+            "Veja `dont_touch_this( a ,b )` e https://example.com/atravez/nao_mexer para evitar perca de tempo."
+        )
+        self.assertEqual(
+            fixer.fix_ptbr(raw),
+            "— Olá! A porta estava meio aberta há dois anos. "
+            "Veja `dont_touch_this( a ,b )` e https://example.com/atravez/nao_mexer para evitar perda de tempo.",
+        )
+
+        en_raw = "All of the sudden, wait for awhile, per say, etc. `i didnt` https://example.com/teh"
+        self.assertEqual(
+            fixer.fix_en(en_raw),
+            "All of a sudden, wait for a while, per se, etc. `i didnt` https://example.com/teh",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
