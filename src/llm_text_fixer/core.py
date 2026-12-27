@@ -60,6 +60,17 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\batravez\b", re.IGNORECASE), "através"),
     (re.compile(r"\batrazado\b", re.IGNORECASE), "atrasado"),
     (re.compile(r"\bexcessão\b", re.IGNORECASE), "exceção"),
+    (re.compile(r"\b(?:exessão|eceção)\b", re.IGNORECASE), "exceção"),
+    (re.compile(r"\banciedade\b", re.IGNORECASE), "ansiedade"),
+    (re.compile(r"\bconci[eê]ncia\b", re.IGNORECASE), "consciência"),
+    (re.compile(r"\badolecente\b", re.IGNORECASE), "adolescente"),
+    (re.compile(r"\bcompania\b", re.IGNORECASE), "companhia"),
+    (re.compile(r"\bdesneces[s]?[áa]rio\b", re.IGNORECASE), "desnecessário"),
+    (re.compile(r"\binpress[ãa]o\b", re.IGNORECASE), "impressão"),
+    (re.compile(r"\bmau-humorado\b", re.IGNORECASE), "mal-humorado"),
+    (re.compile(r"\bmau-educado\b", re.IGNORECASE), "mal-educado"),
+    (re.compile(r"\bmau-estar\b", re.IGNORECASE), "mal-estar"),
+    (re.compile(r"\bmal\s+humor\b", re.IGNORECASE), "mau humor"),
     (re.compile(r"\banalizar\b", re.IGNORECASE), "analisar"),
     (re.compile(r"\bparalizar\b", re.IGNORECASE), "paralisar"),
     (re.compile(r"\bpesquiza\b", re.IGNORECASE), "pesquisa"),
@@ -312,7 +323,9 @@ _SAFE_EN_WORD_FIXES: Tuple[Rule, ...] = (
         re.compile(r"\bits\s+(raining|snowing|getting|growing|impossible|clear|obvious|dark|cold|quiet)\b", re.IGNORECASE),
         r"it's \1",
     ),
-    (re.compile(r"\bmore\s+(better|faster|louder|stronger|darker|colder)\b", re.IGNORECASE), r"\1"),
+    (re.compile(r"\bmore\s+(better|faster|louder|stronger|darker|colder|easier|harder|simpler|deeper|taller|shorter)\b", re.IGNORECASE), r"\1"),
+    (re.compile(r"\b(could|would|should|must|might)\s+had\b", re.IGNORECASE), r"\1 have"),
+    (re.compile(r"\bloose\s+(sight|control|hope|track|touch|patience|focus|sleep|money|time)\b", re.IGNORECASE), r"lose \1"),
     (re.compile(r"\bmost\s+best\b", re.IGNORECASE), "best"),
     (re.compile(r"\ba\s+few\s+(water|air|light|time|gold|dust|oil)\b", re.IGNORECASE), r"a little \1"),
     (re.compile(r"\bloose\s+(your|his|her|their)\s+(balance|grip|footing|way)\b", re.IGNORECASE), r"lose \1 \2"),
@@ -437,7 +450,9 @@ _MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
 _TRAILING_NL_SPACE_RE = re.compile(r"[ \t]+\n")
 _LEADING_NL_SPACE_RE = re.compile(r"\n[ \t]+")
 _MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
-_TECH_SPAN_RE = re.compile(r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s<>()\"']+|www\.[^\s<>()\"']+)")
+_TECH_SPAN_RE = re.compile(
+    r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s<>()\"']+|www\.[^\s<>()\"']+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})"
+)
 _EM_DASH_DIALOG_RE = re.compile(r"(^|\n)—\s*")
 _DUP_FUNC_WORD_RE = re.compile(
     r"\b(o|a|os|as|um|uma|uns|umas|de|da|do|das|dos|em|na|no|nas|nos|que|e|se|com|por|para|ao|à)\s+\1\b",

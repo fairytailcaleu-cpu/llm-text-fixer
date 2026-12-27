@@ -87,6 +87,20 @@ class TestLLMTextFixer(unittest.TestCase):
             "All of a sudden, wait for a while, per se, etc. `i didnt` https://example.com/teh",
         )
 
+    def test_mal_mau_emails_and_cli(self) -> None:
+        from llm_text_fixer.__main__ import main
+
+        fixer = TextFixer(enable_optional_nlp=False)
+        self.assertEqual(
+            fixer.fix_ptbr("Ele estava mau-humorado e com mal humor; escreva para user@example.com."),
+            "Ele estava mal-humorado e com mau humor; escreva para user@example.com.",
+        )
+        self.assertEqual(
+            fixer.fix_en("It is more easier not to loose hope."),
+            "It is easier not to lose hope.",
+        )
+        self.assertEqual(main(["--no-nlp", "--lang", "pt-BR", "Voce tambem."]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

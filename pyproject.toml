@@ -24,6 +24,9 @@ classifiers = [
   "Topic :: Text Processing :: Linguistic",
 ]
 
+[project.scripts]
+llm-text-fixer = "llm_text_fixer.__main__:main"
+
 [project.optional-dependencies]
 languagetool = ["language-tool-python>=2.7"]
 gector = ["huggingface-hub>=0.20", "onnxruntime>=1.16"]
