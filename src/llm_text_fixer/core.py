@@ -33,9 +33,27 @@ _SAFE_PTBR_WORD_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\bcheguou\b", re.IGNORECASE), "chegou"),
     (re.compile(r"\bporisso\b", re.IGNORECASE), "por isso"),
     (re.compile(r"\bderrepente\b", re.IGNORECASE), "de repente"),
-    (re.compile(r"\bconcerteza\b", re.IGNORECASE), "com certeza"),
+    (re.compile(r"\bcon[cs]erteza\b", re.IGNORECASE), "com certeza"),
     (re.compile(r"\bapartir\b", re.IGNORECASE), "a partir"),
+    (re.compile(r"\bporenquanto\b", re.IGNORECASE), "por enquanto"),
     (re.compile(r"\boque\b", re.IGNORECASE), "o que"),
+    (re.compile(r"\bem\s+v[eê]s\s+de\b", re.IGNORECASE), "em vez de"),
+    (re.compile(r"\benv[eé]s\s+de\b", re.IGNORECASE), "em vez de"),
+    (re.compile(r"\bnem\s+se\s+quer\b", re.IGNORECASE), "nem sequer"),
+    (re.compile(r"\binterviu\b", re.IGNORECASE), "interveio"),
+    (re.compile(r"\bmanteu\b", re.IGNORECASE), "manteve"),
+    (re.compile(r"\breteu\b", re.IGNORECASE), "reteve"),
+    (re.compile(r"\bobteu\b", re.IGNORECASE), "obteve"),
+    (re.compile(r"\bdeteu\b", re.IGNORECASE), "deteve"),
+    (re.compile(r"\bconteu\b", re.IGNORECASE), "conteve"),
+    (re.compile(r"\bentreteu\b", re.IGNORECASE), "entreteve"),
+    (re.compile(r"\bimpecilho\b", re.IGNORECASE), "empecilho"),
+    (re.compile(r"\bcabelereiro\b", re.IGNORECASE), "cabeleireiro"),
+    (re.compile(r"\bsombrancelha\b", re.IGNORECASE), "sobrancelha"),
+    (re.compile(r"\bmortandela\b", re.IGNORECASE), "mortadela"),
+    (re.compile(r"\bbicabornato\b", re.IGNORECASE), "bicarbonato"),
+    (re.compile(r"\binterronper\b", re.IGNORECASE), "interromper"),
+    (re.compile(r"\bincluzive\b", re.IGNORECASE), "inclusive"),
     (re.compile(r"\bem\s+baixo\b", re.IGNORECASE), "embaixo"),
     (re.compile(r"\bafim\s+de\b", re.IGNORECASE), "a fim de"),
     (re.compile(r"\batravez\b", re.IGNORECASE), "através"),
@@ -102,14 +120,19 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
         re.compile(r"\baonde\s+(está|estava|estão|fica|ficam|permanece|mora|moram|vive|vivem|nasceu|trabalha|há|havia|existe|existem)\b", re.IGNORECASE),
         r"onde \1",
     ),
-    # Crase proibida antes de infinitivo ou pronome pessoal/indefinido
+    # Crase proibida antes de infinitivo, pronome, expressões fixas ou palavras repetidas
     (
         re.compile(
             r"\bà\s+(fazer|ver|ir|ser|ter|dar|pegar|abrir|entrar|sair|olhar|correr|falar|dizer|partir|começar|tentar|"
-            r"um|uma|ele|ela|eles|elas|você|vocês|mim|ti|nós|quem|todos|todas|algum|alguma|nenhum|nenhuma|cada)\b",
+            r"um|uma|ele|ela|eles|elas|você|vocês|mim|ti|nós|quem|todos|todas|algum|alguma|nenhum|nenhuma|cada|"
+            r"partir\s+de|respeito\s+de|bordo|pé|cavalo|prazo)\b",
             re.IGNORECASE,
         ),
         r"a \1",
+    ),
+    (
+        re.compile(r"\b(frente|cara|lado|gota|dia|passo)\s+à\s+\1\b", re.IGNORECASE),
+        r"\1 a \1",
     ),
     (
         re.compile(
@@ -164,6 +187,21 @@ _SAFE_PTBR_OUTSIDE_QUOTES_FIXES: Tuple[Rule, ...] = (
     (re.compile(r"\bmais\s+bom\b", re.IGNORECASE), "melhor"),
     (re.compile(r"\bmais\s+mau\b", re.IGNORECASE), "pior"),
     (re.compile(r"\bhouveram\s+(muitos|muitas|vários|várias|alguns|algumas|problemas|mortes|feridos)\b", re.IGNORECASE), r"houve \1"),
+    (
+        re.compile(r"\bhaverão\s+(muitos|muitas|vários|várias|alguns|algumas|problemas|mudanças|consequências)\b", re.IGNORECASE),
+        lambda m: _match_case(m.group(0), f"haverá {m.group(1)}"),
+    ),
+    (
+        re.compile(r"\b(devem|podem|vão)\s+haver\b", re.IGNORECASE),
+        lambda m: _match_case(
+            m.group(0),
+            {"devem": "deve", "podem": "pode", "vão": "vai"}[m.group(1).lower()] + " haver",
+        ),
+    ),
+    (
+        re.compile(r"\bvão\s+fazer\s+(\d+|dois|duas|três|quatro|cinco|muitos|vários)\s+(dias?|horas?|anos?|meses?|semanas?)\b", re.IGNORECASE),
+        lambda m: _match_case(m.group(0), f"vai fazer {m.group(1)} {m.group(2)}"),
+    ),
     (re.compile(r"\ba\s+gente\s+vamos\b", re.IGNORECASE), "a gente vai"),
     (re.compile(r"\ba\s+gente\s+somos\b", re.IGNORECASE), "a gente é"),
     (re.compile(r"\bpor\s+causa\s+que\b", re.IGNORECASE), "porque"),
@@ -221,11 +259,18 @@ _SAFE_EN_WORD_FIXES: Tuple[Rule, ...] = (
     (
         re.compile(
             r"\ban\s+(stone|door|man|forest|corridor|clearing|path|room|coin|table|wall|"
-            r"shadow|candle|mug|key|lock|gate|road|wolf)\b",
+            r"shadow|candle|mug|key|lock|gate|road|wolf|university|user|unique|uniform|union)\b",
             re.IGNORECASE,
         ),
         r"a \1",
     ),
+    (
+        re.compile(r"\btheir\s+(is|are|was|were)\b", re.IGNORECASE),
+        lambda m: _match_case(m.group(0), f"there {m.group(1).lower()}"),
+    ),
+    (re.compile(r"\binspite\s+of\b", re.IGNORECASE), "in spite of"),
+    (re.compile(r"\beverytime\b", re.IGNORECASE), "every time"),
+    (re.compile(r"\bthankyou\b", re.IGNORECASE), "thank you"),
     (re.compile(r"\b(you)\s+(sees|walks|hears|feels|opens|grabs)\b", re.IGNORECASE), lambda m: m.group(1) + " " + m.group(2)[:-1]),
     (re.compile(r"\b(he|she|it)\s+(say|look|walk|open|hold)\b", re.IGNORECASE), lambda m: m.group(1) + " " + m.group(2) + "s"),
     (re.compile(r"\b(could|would|should|must|might|couldn't|wouldn't|shouldn't)\s+of\b", re.IGNORECASE), r"\1 have"),

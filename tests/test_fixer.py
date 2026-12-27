@@ -53,6 +53,22 @@ class TestLLMTextFixer(unittest.TestCase):
             "I think we shouldn't stop now because we didn't see that weird friend across the hall.",
         )
 
+    def test_ptbr_verbs_impersonal_haber_and_repeated_crase(self) -> None:
+        fixer = TextFixer(enable_optional_nlp=False)
+        raw = "Ele interviu à partir de ontem e ficaram frente à frente; devem haver mudanças e nem se quer manteu o acordo."
+        self.assertEqual(
+            fixer.fix_ptbr(raw),
+            "Ele interveio a partir de ontem e ficaram frente a frente; deve haver mudanças e nem sequer manteve o acordo.",
+        )
+
+    def test_en_their_there_and_u_sound_article(self) -> None:
+        fixer = TextFixer(enable_optional_nlp=False)
+        raw = "Their is an unique key inspite of everything, everytime we check."
+        self.assertEqual(
+            fixer.fix_en(raw),
+            "There is a unique key in spite of everything, every time we check.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
